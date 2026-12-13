@@ -1,0 +1,23 @@
+# Files left out of the release zip (read by bin/build.sh).
+.git
+.github
+.gitignore
+.distignore
+.claudeignore
+.phpunit.cache
+CLAUDE.md
+PRD.md
+ROADMAP.md
+*-roadmap.html
+build
+bin
+node_modules
+tests
+package.json
+package-lock.json
+composer.lock
+phpcs.xml.dist
+phpstan.neon.dist
+phpunit.xml.dist
+.impeccable
+.DS_Store

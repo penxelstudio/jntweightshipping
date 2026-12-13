@@ -1,0 +1,379 @@
+# Copyright (C) 2026 Penxel Studio
+# This file is distributed under the GPL-2.0-or-later.
+msgid ""
+msgstr ""
+"Project-Id-Version: J&T Weight Shipping 1.0.0\n"
+"Report-Msgid-Bugs-To: https://penxelstudio.com\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: Malay\n"
+"Language: ms_MY\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"POT-Creation-Date: 2026-12-13T10:26:50+00:00\n"
+"PO-Revision-Date: 2026-12-13 00:00+0800\n"
+"X-Generator: WP-CLI 2.12.0\n"
+"X-Domain: jnt-weight-shipping\n"
+
+#. Plugin Name of the plugin
+#: jnt-weight-shipping.php
+#: src/ShippingMethod.php:40
+msgid "J&T Weight Shipping"
+msgstr "J&T Weight Shipping"
+
+#. Plugin URI of the plugin
+#: jnt-weight-shipping.php
+msgid "https://penxelstudio.com/downloads/jnt-weight-shipping/"
+msgstr ""
+
+#. Description of the plugin
+#: jnt-weight-shipping.php
+msgid "WooCommerce shipping by weight from a courier rate table, with one simple rule for anything heavier (e.g. RM2 per kg above 10kg). Ships with J&T Express Malaysia presets."
+msgstr "Kos penghantaran WooCommerce ikut berat daripada table kadar kurier, dengan satu peraturan mudah untuk berat yang lebih (contoh RM2 sekilo melebihi 10kg). Disertakan preset J&T Express Malaysia."
+
+#. Author of the plugin
+#: jnt-weight-shipping.php
+msgid "Penxel Studio"
+msgstr ""
+
+#. Author URI of the plugin
+#: jnt-weight-shipping.php
+msgid "https://penxelstudio.com"
+msgstr ""
+
+#: jnt-weight-shipping.php:42
+msgid "J&T Weight Shipping is missing its vendor folder. Please reinstall the plugin from the downloaded zip."
+msgstr "Folder vendor J&T Weight Shipping tiada. Sila pasang semula plugin daripada fail zip yang dimuat turun."
+
+#: src/Admin/EditorStrings.php:26
+msgid "Up to (kg)"
+msgstr "Sehingga (kg)"
+
+#. translators: %s: currency symbol, e.g. RM
+#: src/Admin/EditorStrings.php:28
+#, php-format
+msgid "Price (%s)"
+msgstr "Harga (%s)"
+
+#: src/Admin/EditorStrings.php:29
+msgid "Add row"
+msgstr "Tambah baris"
+
+#. translators: %d: row number
+#: src/Admin/EditorStrings.php:31
+#, php-format
+msgid "Remove row %d"
+msgstr "Buang baris %d"
+
+#: src/Admin/EditorStrings.php:32
+msgid "Clear table"
+msgstr "Kosongkan table"
+
+#: src/Admin/EditorStrings.php:33
+msgid "Remove every row from this table?"
+msgstr "Buang semua baris dalam table ini?"
+
+#: src/Admin/EditorStrings.php:34
+msgid "No rows yet. Add a row, paste from a spreadsheet, or load a preset."
+msgstr "Belum ada baris. Tambah baris, paste dari spreadsheet, atau guna preset."
+
+#: src/Admin/EditorStrings.php:35
+msgid "Charge for weight above the table"
+msgstr "Caj untuk berat melebihi table"
+
+#. translators: 1: weight in kg, 2: currency symbol
+#: src/Admin/EditorStrings.php:37
+#, php-format
+msgid "Above %1$s kg, add %2$s"
+msgstr "Lebih dari %1$s kg, tambah %2$s"
+
+#: src/Admin/EditorStrings.php:38
+msgid "for every"
+msgstr "setiap"
+
+#: src/Admin/EditorStrings.php:39
+msgid "kg"
+msgstr "kg"
+
+#: src/Admin/EditorStrings.php:40
+msgid "Partial step"
+msgstr "Baki separuh langkah"
+
+#: src/Admin/EditorStrings.php:41
+msgid "Charge a full step (courier standard)"
+msgstr "Caj satu langkah penuh (standard kurier)"
+
+#: src/Admin/EditorStrings.php:42
+msgid "Round to the nearest step"
+msgstr "Bundarkan ke langkah terdekat"
+
+#: src/Admin/EditorStrings.php:43
+msgid "Charge pro-rata"
+msgstr "Caj pro-rata"
+
+#: src/Admin/EditorStrings.php:44
+msgid "Without this rule, packages heavier than the last row will not be offered this method."
+msgstr "Tanpa peraturan ini, pakej yang lebih berat daripada baris terakhir tidak akan ditawarkan kaedah ini."
+
+#: src/Admin/EditorStrings.php:45
+msgid "Paste from spreadsheet"
+msgstr "Paste dari spreadsheet"
+
+#: src/Admin/EditorStrings.php:46
+msgid "Paste from a spreadsheet"
+msgstr "Paste dari spreadsheet"
+
+#: src/Admin/EditorStrings.php:47
+msgid "Copy the weight column and one or more price columns from Google Sheets or Excel (the \"above\" row too, if you have one) and paste them here."
+msgstr "Salin lajur berat dan satu atau lebih lajur harga dari Google Sheets atau Excel (termasuk baris \"above\" jika ada), kemudian paste di sini."
+
+#: src/Admin/EditorStrings.php:48
+msgid "Read data"
+msgstr "Baca data"
+
+#: src/Admin/EditorStrings.php:49
+msgid "Price column to import"
+msgstr "Lajur harga untuk diimport"
+
+#. translators: %d: column number
+#: src/Admin/EditorStrings.php:51
+#, php-format
+msgid "Column %d"
+msgstr "Lajur %d"
+
+#. translators: 1: number of rows, 2: last weight in kg
+#: src/Admin/EditorStrings.php:53
+#, php-format
+msgid "%1$d rows found, up to %2$s kg."
+msgstr "%1$d baris dijumpai, sehingga %2$s kg."
+
+#: src/Admin/EditorStrings.php:54
+msgid "Excess rule found:"
+msgstr "Peraturan lebihan dijumpai:"
+
+#: src/Admin/EditorStrings.php:55
+msgid "No excess rule found in the pasted text."
+msgstr "Tiada peraturan lebihan dalam teks yang di-paste."
+
+#: src/Admin/EditorStrings.php:56
+msgid "No weight and price rows were found. Check that you copied the weight column next to a price column."
+msgstr "Tiada baris berat dan harga dijumpai. Pastikan anda salin lajur berat bersama lajur harga."
+
+#: src/Admin/EditorStrings.php:57
+msgid "Replace table with this data"
+msgstr "Ganti table dengan data ini"
+
+#: src/Admin/EditorStrings.php:58
+msgid "Could not read the data. Please try again."
+msgstr "Data tidak dapat dibaca. Sila cuba lagi."
+
+#: src/Admin/EditorStrings.php:59
+msgid "Cancel"
+msgstr "Batal"
+
+#: src/Admin/EditorStrings.php:60
+msgid "Preset"
+msgstr "Preset"
+
+#: src/Admin/EditorStrings.php:61
+msgid "Choose a preset…"
+msgstr "Pilih preset…"
+
+#: src/Admin/EditorStrings.php:62
+msgid "Load preset"
+msgstr "Guna preset"
+
+#: src/Admin/EditorStrings.php:63
+msgid "Replace the current table? Unsaved rows will be lost."
+msgstr "Ganti table semasa? Baris yang belum disimpan akan hilang."
+
+#: src/Admin/EditorStrings.php:64
+msgid "Try a weight"
+msgstr "Cuba satu berat"
+
+#: src/Admin/EditorStrings.php:65
+msgid "e.g. 12.3"
+msgstr "cth. 12.3"
+
+#. translators: 1: row number, 2: weight limit in kg
+#: src/Admin/EditorStrings.php:67
+#, php-format
+msgid "Row %1$d (up to %2$s kg)"
+msgstr "Baris %1$d (sehingga %2$s kg)"
+
+#. translators: 1: units, 2: price per unit, 3: step in kg
+#: src/Admin/EditorStrings.php:69
+#, php-format
+msgid "%1$s × %2$s per %3$s kg"
+msgstr "%1$s × %2$s setiap %3$s kg"
+
+#: src/Admin/EditorStrings.php:70
+msgid "Not offered: heavier than the table and no excess rule."
+msgstr "Tidak ditawarkan: lebih berat daripada table dan tiada peraturan lebihan."
+
+#: src/Admin/EditorStrings.php:71
+msgid "Fix the table to see a price."
+msgstr "Betulkan table untuk lihat harga."
+
+#: src/Admin/EditorStrings.php:72
+msgid "Must be heavier than the row above."
+msgstr "Mesti lebih berat daripada baris di atas."
+
+#: src/Admin/EditorStrings.php:73
+msgid "Enter a weight above 0."
+msgstr "Masukkan berat melebihi 0."
+
+#: src/Admin/EditorStrings.php:74
+#: src/Admin/EditorStrings.php:76
+msgid "Enter a price of 0 or more."
+msgstr "Masukkan harga 0 atau lebih."
+
+#: src/Admin/EditorStrings.php:75
+msgid "Step must be above 0."
+msgstr "Langkah mesti melebihi 0."
+
+#. translators: %d: number of problems
+#: src/Admin/EditorStrings.php:78
+#, php-format
+msgid "Fix %d problem(s) in the rate table before saving."
+msgstr "Betulkan %d masalah dalam table kadar sebelum simpan."
+
+#. translators: %d: row number
+#: src/Admin/EditorStrings.php:95
+#, php-format
+msgid "Row %d: enter a weight above 0."
+msgstr "Baris %d: masukkan berat melebihi 0."
+
+#. translators: %d: row number
+#: src/Admin/EditorStrings.php:97
+#, php-format
+msgid "Row %d: weight must be heavier than the row above."
+msgstr "Baris %d: berat mesti lebih daripada baris di atas."
+
+#. translators: %d: row number
+#: src/Admin/EditorStrings.php:99
+#, php-format
+msgid "Row %d: enter a price of 0 or more."
+msgstr "Baris %d: masukkan harga 0 atau lebih."
+
+#: src/Admin/EditorStrings.php:100
+msgid "Excess rule: the step must be above 0 kg."
+msgstr "Peraturan lebihan: langkah mesti melebihi 0 kg."
+
+#: src/Admin/EditorStrings.php:101
+msgid "Excess rule: enter a price of 0 or more."
+msgstr "Peraturan lebihan: masukkan harga 0 atau lebih."
+
+#: src/Admin/EditorStrings.php:102
+msgid "Excess rule: choose how to charge a partial step."
+msgstr "Peraturan lebihan: pilih cara caj baki separuh langkah."
+
+#: src/Admin/EditorStrings.php:103
+msgid "The rate table needs at least one row."
+msgstr "Table kadar perlu sekurang-kurangnya satu baris."
+
+#: src/Admin/EditorStrings.php:107
+msgid "Rate table not saved."
+msgstr "Table kadar tidak disimpan."
+
+#. translators: %d: number of products
+#: src/Admin/MissingWeightNotice.php:63
+#, php-format
+msgid "J&T Weight Shipping: %d physical product has no weight, so its shipping may be undercharged."
+msgid_plural "J&T Weight Shipping: %d physical products have no weight, so their shipping may be undercharged."
+msgstr[0] "J&T Weight Shipping: %d produk fizikal tiada berat, jadi kos penghantarannya mungkin dikira terlalu rendah."
+
+#: src/Admin/MissingWeightNotice.php:73
+msgid "Show them"
+msgstr "Tunjukkan"
+
+#: src/Admin/MissingWeightNotice.php:75
+msgid "Dismiss"
+msgstr "Tutup"
+
+#: src/Admin/ParseEndpoint.php:37
+msgid "You are not allowed to do this."
+msgstr "Anda tidak dibenarkan berbuat demikian."
+
+#. translators: 1: courier, 2: zone, 3: year-month the rates were captured
+#: src/Admin/Presets.php:46
+#, php-format
+msgid "%1$s · %2$s (%3$s)"
+msgstr "%1$s · %2$s (%3$s)"
+
+#: src/Admin/RateTableField.php:66
+msgid "The rate table editor needs JavaScript."
+msgstr "Editor table kadar memerlukan JavaScript."
+
+#: src/Plugin.php:69
+msgid "Shipping zones"
+msgstr "Zon penghantaran"
+
+#: src/ShippingMethod.php:41
+msgid "Charge by total cart weight using a courier rate table, plus one rule for anything heavier than the table."
+msgstr "Caj ikut jumlah berat troli menggunakan table kadar kurier, serta satu peraturan untuk berat melebihi table."
+
+#: src/ShippingMethod.php:52
+#: src/ShippingMethod.php:70
+msgid "J&T Express"
+msgstr "J&T Express"
+
+#: src/ShippingMethod.php:67
+msgid "Title"
+msgstr "Tajuk"
+
+#: src/ShippingMethod.php:69
+msgid "Name the customer sees at checkout."
+msgstr "Nama yang pelanggan lihat semasa checkout."
+
+#: src/ShippingMethod.php:74
+msgid "Tax status"
+msgstr "Status cukai"
+
+#: src/ShippingMethod.php:79
+msgid "Taxable"
+msgstr "Bercukai"
+
+#: src/ShippingMethod.php:80
+msgctxt "Tax status"
+msgid "None"
+msgstr "Tiada"
+
+#: src/ShippingMethod.php:84
+msgid "Rate table"
+msgstr "Table kadar"
+
+#: src/ShippingMethod.php:89
+msgid "Default item weight (kg)"
+msgstr "Berat item lalai (kg)"
+
+#: src/ShippingMethod.php:92
+msgid "Used for products that have no weight set. Leave empty to count them as weightless."
+msgstr "Digunakan untuk produk yang tiada berat. Biarkan kosong untuk kira sebagai tanpa berat."
+
+#: src/ShippingMethod.php:97
+msgid "Packaging weight (kg)"
+msgstr "Berat pembungkusan (kg)"
+
+#: src/ShippingMethod.php:100
+msgid "Added once to every package, e.g. the box and filler."
+msgstr "Ditambah sekali bagi setiap pakej, contoh kotak dan pengisi."
+
+#: src/ShippingMethod.php:105
+msgid "Maximum weight (kg)"
+msgstr "Berat maksimum (kg)"
+
+#: src/ShippingMethod.php:107
+msgid "No limit"
+msgstr "Tiada had"
+
+#: src/ShippingMethod.php:108
+msgid "Hide this method when the package is heavier than this. Leave empty for no limit."
+msgstr "Sorok kaedah ini bila pakej lebih berat daripada nilai ini. Biarkan kosong untuk tiada had."
+
+#. translators: %s: field label
+#: src/ShippingMethod.php:247
+#, php-format
+msgid "%s cannot be negative."
+msgstr "%s tidak boleh negatif."

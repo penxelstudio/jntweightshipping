@@ -1,0 +1,103 @@
+# J&T Weight Shipping for WooCommerce
+
+Charge shipping by cart weight from a courier rate table, plus one simple rule for anything heavier, such as "above 10kg, add RM2 per kg". The plugin comes with J&T Express Malaysia presets.
+
+> **Not an official J&T Express product.** This is an independent plugin by Penxel Studio. "J&T Express" is a trademark of its owner and is used here only to describe the rates the plugin can be set up with.
+
+- **Free**, GPL-2.0-or-later. Download it from [penxelstudio.com](https://penxelstudio.com/downloads/jnt-weight-shipping/). Updates arrive in WP Admin like any other plugin.
+- **Requires:** WordPress 6.5+, WooCommerce 9.0+, PHP 8.1+.
+- Works with the Cart and Checkout blocks and with the classic shortcode checkout. HPOS compatible.
+
+## Why
+
+Most "table rate" plugins need a separate rule for every weight band. To charge for 37kg you would need rows for 11kg, 12kg, 13kg and so on, and there is always a gap somewhere. This plugin stores the courier sheet the way it is written: the rows up to 10kg, then one rule for everything above.
+
+```
+12.3kg to Penang  = RM30 (10kg row) + ceil(2.3 / 1kg)   × RM2 = RM36
+12.3kg to Sabah   = RM123 (10kg row) + ceil(2.3 / 0.5kg) × RM6 = RM153
+```
+
+## Setup (about 5 minutes)
+
+1. Install and activate the plugin (Plugins → Add New → Upload Plugin, then choose the zip).
+2. Go to **WooCommerce → Settings → Shipping** and create zones in this order. More specific zones must sit above the general ones:
+
+   | Order | Zone | Region |
+   |---|---|---|
+   | 1 | Klang Valley | Malaysia + postcodes below |
+   | 2 | Sabah & Labuan | Malaysia — Sabah, Malaysia — Labuan |
+   | 3 | Sarawak | Malaysia — Sarawak |
+   | 4 | Malaysia | Malaysia (everything else: Peninsular) |
+
+3. In each zone, click **Add shipping method → J&T Weight Shipping**, then **Edit**.
+4. Choose the matching **preset** and click **Load preset**. You can also click **Paste from spreadsheet** and paste the weight column plus price columns straight from Google Sheets.
+5. Type a weight in **Try a weight** to check the price, then **Save changes**.
+
+### Klang Valley postcodes
+
+Enter these in the zone's "Limit to specific ZIP/postcodes" box, one per line:
+
+```
+40000...48300
+50000...60000
+62000...62988
+63000...64000
+68000...68100
+```
+
+These ranges cover Kuala Lumpur, Putrajaya, Cyberjaya and the Klang Valley parts of Selangor. Check them against your courier's own coverage list, because courier zones do not always follow postcode boundaries.
+
+## Settings
+
+| Setting | What it does |
+|---|---|
+| Title | Name shown at checkout. |
+| Rate table | Rows of "up to X kg costs RM Y". A weight goes to the first row it fits under. |
+| Charge for weight above the table | Above the last row: add RM X for every Y kg. Partial steps are charged in full by default, like couriers do. You can also round to the nearest step or charge pro-rata. Without this rule, heavier packages are not offered this method. |
+| Default item weight | Used for products with no weight. If left empty, those products count as 0kg. |
+| Packaging weight | Added once per package. |
+| Maximum weight | Hides the method above this weight. |
+
+If any physical product has no weight, a notice on the shipping screens shows how many, with a link to the list.
+
+## For developers
+
+```php
+// Add a RM1.50 handling fee.
+add_filter( 'jnt_weight_shipping_cost', fn ( $cost ) => $cost + 1.5 );
+
+// Adjust the weight (grams) before pricing.
+add_filter( 'jnt_weight_shipping_package_grams', fn ( $grams, $package ) => $grams, 10, 2 );
+
+// Add or change presets in the editor.
+add_filter( 'jnt_weight_shipping_presets', function ( $presets ) { return $presets; } );
+
+// Point updates at a staging feed, or return '' to turn them off.
+add_filter( 'jnt_weight_shipping_update_url', fn () => '' );
+```
+
+### Working on the plugin
+
+```bash
+composer install
+composer qa          # PHPCS + PHPStan + Pest
+npm test             # JS preview calculator parity tests
+composer build       # build/jnt-weight-shipping-<version>.zip + build/update.json
+```
+
+Integration tests run inside a real WordPress site with WooCommerce (the local `wptester` bench):
+
+```bash
+cd ~/Herd/wptester
+wp eval-file "<plugin>/bin/dev-setup.php"        # zones, test products, kg unit
+wp eval-file "<plugin>/tests/Integration/run.php"
+```
+
+### Releasing
+
+1. Bump `Version` in `jnt-weight-shipping.php` and `JNT_WEIGHT_SHIPPING_VERSION`, then add a `CHANGELOG.md` entry.
+2. Run `composer build`.
+3. Upload `build/jnt-weight-shipping-<version>.zip` and `build/update.json` to `https://penxelstudio.com/downloads/jnt-weight-shipping/`.
+4. Attach the zip to a GitHub release as a backup.
+
+Sites check `update.json` twice a day. Local sites (`WP_ENVIRONMENT_TYPE=local`) skip the check.

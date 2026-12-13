@@ -1,0 +1,8 @@
+/vendor/
+/node_modules/
+/build/
+/.phpunit.cache/
+*.zip
+.DS_Store
+bin/.dev-bench.env
+/.impeccable/

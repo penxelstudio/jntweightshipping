@@ -1,0 +1,5 @@
+vendor/
+node_modules/
+build/
+languages/*.mo
+languages/*.l10n.php

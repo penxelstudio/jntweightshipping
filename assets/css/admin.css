@@ -1,0 +1,200 @@
+/* J&T Weight Shipping — rate table editor. Follows WP admin styling; scoped to .jnt-ws-*. */
+
+.jnt-ws-editor {
+	max-width: 640px;
+}
+
+.jnt-ws-toolbar {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 8px 16px;
+	margin-bottom: 12px;
+}
+
+.jnt-ws-toolbar__group {
+	display: inline-flex;
+	gap: 8px;
+	align-items: center;
+}
+
+.jnt-ws-toolbar select {
+	max-width: 280px;
+}
+
+.jnt-ws-danger.button-link {
+	color: #b32d2e;
+}
+
+.jnt-ws-table {
+	max-width: 640px;
+}
+
+.jnt-ws-table th,
+.jnt-ws-table td {
+	padding: 6px 8px;
+	vertical-align: top;
+}
+
+.jnt-ws-table tbody tr:nth-child(odd) {
+	background: #f6f7f7;
+}
+
+.jnt-ws-col-num {
+	width: 32px;
+	color: #646970;
+	text-align: right;
+}
+
+.jnt-ws-col-action {
+	width: 32px;
+	text-align: center;
+}
+
+.jnt-ws-editor input.jnt-ws-num {
+	width: 120px;
+	font-variant-numeric: tabular-nums;
+}
+
+.jnt-ws-editor input.jnt-ws-invalid {
+	border-color: #d63638;
+	box-shadow: 0 0 0 1px #d63638;
+}
+
+.jnt-ws-field-error {
+	display: block;
+	color: #b32d2e;
+	font-size: 12px;
+	line-height: 1.4;
+}
+
+.jnt-ws-field-error:empty {
+	display: none;
+}
+
+.jnt-ws-remove.button-link {
+	font-size: 20px;
+	line-height: 28px;
+	color: #646970;
+	text-decoration: none;
+}
+
+.jnt-ws-remove.button-link:hover,
+.jnt-ws-remove.button-link:focus {
+	color: #b32d2e;
+}
+
+.jnt-ws-empty {
+	padding: 16px;
+	margin: 0;
+	border: 1px dashed #c3c4c7;
+	border-top: 0;
+	color: #646970;
+	max-width: 606px;
+}
+
+.jnt-ws-excess {
+	margin: 16px 0 0;
+	padding: 12px 16px;
+	border: 1px solid #c3c4c7;
+	border-radius: 4px;
+	background: #fff;
+}
+
+.jnt-ws-excess__toggle {
+	font-weight: 600;
+}
+
+.jnt-ws-excess__sentence {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 4px;
+}
+
+.jnt-ws-excess p {
+	margin: 8px 0 0;
+}
+
+.jnt-ws-errors {
+	margin-top: 12px;
+	color: #b32d2e;
+	font-weight: 600;
+}
+
+.jnt-ws-errors:empty {
+	display: none;
+}
+
+.jnt-ws-preview {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 8px 12px;
+	margin-top: 16px;
+	padding: 12px 16px;
+	border-left: 4px solid #2271b1;
+	background: #f0f6fc;
+}
+
+.jnt-ws-preview label {
+	font-weight: 600;
+}
+
+.jnt-ws-preview__out {
+	flex-basis: 100%;
+	font-variant-numeric: tabular-nums;
+}
+
+.jnt-ws-preview__out:empty {
+	display: none;
+}
+
+.jnt-ws-preview__out strong {
+	font-size: 16px;
+}
+
+.jnt-ws-preview__out.is-hidden {
+	color: #b32d2e;
+}
+
+.jnt-ws-dialog {
+	width: min(640px, calc(100vw - 48px));
+	padding: 24px;
+	border: 0;
+	border-radius: 4px;
+	box-shadow: 0 8px 32px rgba(0, 0, 0, 0.25);
+}
+
+.jnt-ws-dialog::backdrop {
+	background: rgba(0, 0, 0, 0.5);
+}
+
+.jnt-ws-dialog h2 {
+	margin-top: 0;
+}
+
+.jnt-ws-paste__text {
+	width: 100%;
+	font-family: Consolas, Monaco, monospace;
+	font-size: 12px;
+	tab-size: 16;
+}
+
+.jnt-ws-paste__summary p {
+	margin: 4px 0;
+}
+
+.jnt-ws-dialog__actions {
+	display: flex;
+	justify-content: flex-end;
+	gap: 8px;
+	margin-top: 16px;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+	.jnt-ws-editor input,
+	.jnt-ws-remove {
+		transition: border-color 0.15s ease, box-shadow 0.15s ease, color 0.15s ease;
+	}
+}

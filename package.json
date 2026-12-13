@@ -1,0 +1,12 @@
+{
+  "name": "jnt-weight-shipping",
+  "private": true,
+  "description": "Dev scripts for the J&T Weight Shipping WordPress plugin (no build step; assets are plain JS/CSS).",
+  "license": "GPL-2.0-or-later",
+  "scripts": {
+    "test": "node --test \"tests/js/*.test.cjs\""
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}
