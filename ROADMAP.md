@@ -108,7 +108,7 @@ Rujukan keperluan: [PRD.md](PRD.md)
 - [x] Test install bersih dari zip release pada bench (38 integration test lulus) + uninstall bersih
 - [ ] Install pada staging/production kedai dan buang plugin table rate lama
 - [x] `CHANGELOG.md` untuk 1.0.0
-- [ ] Commit + tag `v1.0.0` *(commit awal dah push ke main; tag belum)*
+- [x] Commit + tag `v1.0.0` (push ke github.com/penxelstudio/jntweightshipping)
 
 **Milestone:** v1.0.0 live pada kedai production dan boleh dimuat turun percuma dari laman Penxel Studio, dengan update automatik berfungsi.
 
