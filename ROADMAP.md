@@ -103,7 +103,7 @@ Rujukan keperluan: [PRD.md](PRD.md)
 - [x] Pasang `yahnis-elsts/plugin-update-checker` v6 (namespace berversi `v6p0`, jadi tak perlu scoping), tuju ke `update.json`; dimatikan pada environment `local`
 - [ ] Halaman produk di laman Penxel Studio: penerangan, screenshot, panduan setup, butang muat turun zip *(di luar repo ini)*
 - [ ] Hos `update.json` + zip pada `https://penxelstudio.com/downloads/jnt-weight-shipping/` *(URL perlu disahkan; `composer build` dah jana kedua-dua fail)*
-- [ ] Salinan zip sebagai GitHub Release (backup jika laman down) *(remote dah ada; tunggu kelulusan publish)*
+- [x] Salinan zip sebagai GitHub Release (backup jika laman down): github.com/penxelstudio/jntweightshipping/releases/tag/v1.0.0
 - [x] Test aliran update: feed tempatan v1.0.1 → updater kesan versi baru + maklumat View details. *Muat turun dan pasang update belum diuji (perlu zip sebenar dihoskan)*
 - [x] Test install bersih dari zip release pada bench (38 integration test lulus) + uninstall bersih
 - [ ] Install pada staging/production kedai dan buang plugin table rate lama
