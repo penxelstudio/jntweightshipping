@@ -1,14 +1,13 @@
 #!/usr/bin/env bash
-# Build the release zip and update.json for the Penxel Studio download page.
+# Build the release zip. Attach it to the GitHub release for the version tag:
+# sites update from that release, and penxelstudio.com serves the same zip.
 #
-#   composer build                      → build/jnt-weight-shipping-<version>.zip + build/update.json
-#   DOWNLOAD_BASE=https://… composer build   (override where the zip will be hosted)
+#   composer build   → build/jnt-weight-shipping-<version>.zip
 set -euo pipefail
 
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 SLUG="jnt-weight-shipping"
 VERSION="$(sed -n 's/^ \* Version:[[:space:]]*//p' "$ROOT/$SLUG.php" | tr -d '[:space:]')"
-DOWNLOAD_BASE="${DOWNLOAD_BASE:-https://penxelstudio.com/downloads/$SLUG}"
 OUT="$ROOT/build"
 STAGE="$OUT/stage/$SLUG"
 
@@ -22,7 +21,7 @@ if ! grep -q "^## \[$VERSION\]" "$ROOT/CHANGELOG.md"; then
 	exit 1
 fi
 
-rm -rf "$OUT/stage" "$OUT/$SLUG-$VERSION.zip"
+rm -rf "$OUT/stage" "$OUT/$SLUG-$VERSION.zip" "$OUT/update.json"
 mkdir -p "$STAGE"
 
 # Copy everything except .distignore entries.
@@ -44,9 +43,6 @@ fi
 
 (cd "$OUT/stage" && zip -rq "$OUT/$SLUG-$VERSION.zip" "$SLUG")
 
-php "$ROOT/bin/make-update-json.php" "$ROOT" "$VERSION" "$DOWNLOAD_BASE/$SLUG-$VERSION.zip" > "$OUT/update.json"
-
 rm -rf "$OUT/stage"
 echo "Built $OUT/$SLUG-$VERSION.zip"
-echo "Wrote $OUT/update.json"
-echo "Upload both to $DOWNLOAD_BASE/"
+echo "Attach it to the v$VERSION release: gh release create v$VERSION \"$OUT/$SLUG-$VERSION.zip\""

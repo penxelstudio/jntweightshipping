@@ -5,7 +5,7 @@ Shipping method that prices by cart weight: a rate table ("up to X kg = RM Y") p
 ## Identity
 - Name **J&T Weight Shipping**, slug / text domain `jnt-weight-shipping`, namespace `Penxel\JntWeightShipping\` (PSR-4 `src/`).
 - Method ID and hook prefix `jnt_weight_shipping`; option `woocommerce_jnt_weight_shipping_{instance}_settings`.
-- Free, GPL-2.0-or-later, distributed **only** from penxelstudio.com (never WordPress.org). Updates via `Update URI` header + plugin-update-checker reading `update.json`. Keep the "not an official J&T Express product" notice.
+- Free, GPL-2.0-or-later, distributed **only** from penxelstudio.com (never WordPress.org). Updates via `Update URI` header + plugin-update-checker reading the latest GitHub Release of github.com/penxelstudio/jntweightshipping (attached zip only; the CMS download page serves the same zip). Keep the "not an official J&T Express product" notice.
 
 ## Architecture rules
 - `src/Domain/*` and `src/Support/*` are pure PHP: no WordPress calls. All weights are **integer grams**, all money **integer cents**. Never compare floats.
@@ -18,7 +18,7 @@ Shipping method that prices by cart weight: a rate table ("up to X kg = RM Y") p
 ## Commands
 - `composer qa`: PHPCS (WPCS), PHPStan level 6, Pest
 - `npm test`: JS parity tests
-- `composer build`: zip + update.json in `build/`
+- `composer build`: release zip in `build/` (attach it to the GitHub release)
 - Integration (wptester bench, plugin symlinked as `wp-content/plugins/jnt-weight-shipping`):
   `cd ~/Herd/wptester && wp eval-file "<plugin>/bin/dev-setup.php" && wp eval-file "<plugin>/tests/Integration/run.php"`
 - Editor in a browser without logging in: `wp eval-file "<plugin>/bin/editor-harness.php"` → `build/editor-harness.html`

@@ -1,9 +1,9 @@
 <?php
 /**
  * Plugin Name:          J&T Weight Shipping
- * Plugin URI:           https://penxelstudio.com/downloads/jnt-weight-shipping/
+ * Plugin URI:           https://penxelstudio.com/solutions/jt-weight-shipping
  * Description:          WooCommerce shipping by weight from a courier rate table, with one simple rule for anything heavier (e.g. RM2 per kg above 10kg). Ships with J&T Express Malaysia presets.
- * Version:              1.0.0
+ * Version:              1.0.1
  * Requires at least:    6.5
  * Requires PHP:         8.1
  * Requires Plugins:     woocommerce
@@ -15,7 +15,7 @@
  * License URI:          https://www.gnu.org/licenses/gpl-2.0.html
  * Text Domain:          jnt-weight-shipping
  * Domain Path:          /languages
- * Update URI:           https://penxelstudio.com/downloads/jnt-weight-shipping/
+ * Update URI:           https://github.com/penxelstudio/jntweightshipping
  *
  * Not an official J&T Express product. "J&T Express" is a trademark of its owner
  * and is used here only to describe the rates this plugin can be set up with.
@@ -25,13 +25,13 @@
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'JNT_WEIGHT_SHIPPING_VERSION', '1.0.0' );
+define( 'JNT_WEIGHT_SHIPPING_VERSION', '1.0.1' );
 define( 'JNT_WEIGHT_SHIPPING_FILE', __FILE__ );
 define( 'JNT_WEIGHT_SHIPPING_DIR', plugin_dir_path( __FILE__ ) );
 define( 'JNT_WEIGHT_SHIPPING_URL', plugin_dir_url( __FILE__ ) );
 
 if ( ! defined( 'JNT_WEIGHT_SHIPPING_UPDATE_URL' ) ) {
-	define( 'JNT_WEIGHT_SHIPPING_UPDATE_URL', 'https://penxelstudio.com/downloads/jnt-weight-shipping/update.json' );
+	define( 'JNT_WEIGHT_SHIPPING_UPDATE_URL', 'https://github.com/penxelstudio/jntweightshipping/' );
 }
 
 if ( ! is_readable( JNT_WEIGHT_SHIPPING_DIR . 'vendor/autoload.php' ) ) {

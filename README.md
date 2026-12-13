@@ -4,7 +4,7 @@ Charge shipping by cart weight from a courier rate table, plus one simple rule f
 
 > **Not an official J&T Express product.** This is an independent plugin by Penxel Studio. "J&T Express" is a trademark of its owner and is used here only to describe the rates the plugin can be set up with.
 
-- **Free**, GPL-2.0-or-later. Download it from [penxelstudio.com](https://penxelstudio.com/downloads/jnt-weight-shipping/). Updates arrive in WP Admin like any other plugin.
+- **Free**, GPL-2.0-or-later. Download it from [penxelstudio.com](https://penxelstudio.com/solutions/jt-weight-shipping). Updates arrive in WP Admin like any other plugin, read from this repo's GitHub Releases.
 - **Requires:** WordPress 6.5+, WooCommerce 9.0+, PHP 8.1+.
 - Works with the Cart and Checkout blocks and with the classic shortcode checkout. HPOS compatible.
 
@@ -82,7 +82,7 @@ add_filter( 'jnt_weight_shipping_update_url', fn () => '' );
 composer install
 composer qa          # PHPCS + PHPStan + Pest
 npm test             # JS preview calculator parity tests
-composer build       # build/jnt-weight-shipping-<version>.zip + build/update.json
+composer build       # build/jnt-weight-shipping-<version>.zip
 ```
 
 Integration tests run inside a real WordPress site with WooCommerce (the local `wptester` bench):
@@ -97,7 +97,8 @@ wp eval-file "<plugin>/tests/Integration/run.php"
 
 1. Bump `Version` in `jnt-weight-shipping.php` and `JNT_WEIGHT_SHIPPING_VERSION`, then add a `CHANGELOG.md` entry.
 2. Run `composer build`.
-3. Upload `build/jnt-weight-shipping-<version>.zip` and `build/update.json` to `https://penxelstudio.com/downloads/jnt-weight-shipping/`.
-4. Attach the zip to a GitHub release as a backup.
+3. Commit, tag `v<version>` and push the tag.
+4. Publish a GitHub release for the tag with `build/jnt-weight-shipping-<version>.zip` attached. The release notes become the changelog shown in WP Admin.
+5. Set the version in the Penxel Studio CMS so the download page serves the new zip.
 
-Sites check `update.json` twice a day. Local sites (`WP_ENVIRONMENT_TYPE=local`) skip the check.
+Sites check the latest GitHub release twice a day and install only the attached zip (GitHub's source archive has no `vendor/` folder). Local sites (`WP_ENVIRONMENT_TYPE=local`) skip the check.

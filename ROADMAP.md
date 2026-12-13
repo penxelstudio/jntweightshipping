@@ -100,9 +100,9 @@ Rujukan keperluan: [PRD.md](PRD.md)
 - [x] Script build zip: `composer install --no-dev -o` + exclude tests/dev files; jana `update.json` (version, download_url, requires, tested, changelog)
 
 ### 2.5 Pengedaran di Laman Penxel Studio
-- [x] Pasang `yahnis-elsts/plugin-update-checker` v6 (namespace berversi `v6p0`, jadi tak perlu scoping), tuju ke `update.json`; dimatikan pada environment `local`
-- [ ] Halaman produk di laman Penxel Studio: penerangan, screenshot, panduan setup, butang muat turun zip *(di luar repo ini)*
-- [ ] Hos `update.json` + zip pada `https://penxelstudio.com/downloads/jnt-weight-shipping/` *(URL perlu disahkan; `composer build` dah jana kedua-dua fail)*
+- [x] Pasang `yahnis-elsts/plugin-update-checker` v6 (namespace berversi `v6p0`, jadi tak perlu scoping), baca GitHub Releases (zip release sahaja) sejak 1.0.1; dimatikan pada environment `local`
+- [ ] Halaman produk di laman Penxel Studio: penerangan, screenshot, panduan setup, butang muat turun zip *(live di penxelstudio.com/solutions/jt-weight-shipping: penerangan, features, FAQ, docs, v1.0.0 dari GitHub. Belum: screenshot dan cover)*
+- [ ] ~~Hos `update.json` pada penxelstudio.com~~ Diganti: update dibaca terus dari GitHub Releases (1.0.1). *Belum: release v1.0.1 dan uji update dari 1.0.1 ke versi seterusnya*
 - [x] Salinan zip sebagai GitHub Release (backup jika laman down): github.com/penxelstudio/jntweightshipping/releases/tag/v1.0.0
 - [x] Test aliran update: feed tempatan v1.0.1 → updater kesan versi baru + maklumat View details. *Muat turun dan pasang update belum diuji (perlu zip sebenar dihoskan)*
 - [x] Test install bersih dari zip release pada bench (38 integration test lulus) + uninstall bersih
@@ -208,4 +208,4 @@ Phase 0 (Foundation)
 | `wp eval-file bin/dev-setup.php` | Setup zon + produk test pada bench (jalan dari `~/Herd/wptester`) |
 | `wp eval-file tests/Integration/run.php` | Integration test dalam WordPress sebenar |
 | `wp plugin check jnt-weight-shipping` | Plugin Check sebelum release |
-| `composer build` | Hasilkan zip production + `update.json` |
+| `composer build` | Hasilkan zip production (lampir pada GitHub Release) |
