@@ -80,6 +80,7 @@ Rujukan keperluan: [PRD.md](PRD.md)
 - [x] Pest: parser dengan paste sebenar dari Google Sheets (column B + D, B + E, dll.)
 - [x] Modal "Paste dari spreadsheet" dalam admin field → isi repeater; endpoint AJAX dengan nonce + `manage_woocommerce`
 - [x] `data/presets.php` + `src/Admin/Presets.php`: preset J&T (Klang Valley, Semenanjung, Sarawak, Sabah) bertarikh `2026-12`; filter `jnt_weight_shipping_presets`
+- [x] Kemas kini preset ke price list J&T 251008 (dari Selangor, termasuk SST, hingga 30kg): Klang Valley, Semenanjung, Sabah/Sarawak/Labuan, Langkawi & Pangkor (1.0.1)
 - [x] Butang "Load preset" (dropdown zon) dengan confirm sebelum overwrite
 
 ### 2.2 Live Preview
@@ -102,7 +103,7 @@ Rujukan keperluan: [PRD.md](PRD.md)
 ### 2.5 Pengedaran di Laman Penxel Studio
 - [x] Pasang `yahnis-elsts/plugin-update-checker` v6 (namespace berversi `v6p0`, jadi tak perlu scoping), baca GitHub Releases (zip release sahaja) sejak 1.0.1; dimatikan pada environment `local`
 - [ ] Halaman produk di laman Penxel Studio: penerangan, screenshot, panduan setup, butang muat turun zip *(live di penxelstudio.com/solutions/jt-weight-shipping: penerangan, features, FAQ, docs, v1.0.0 dari GitHub. Belum: screenshot dan cover)*
-- [ ] ~~Hos `update.json` pada penxelstudio.com~~ Diganti: update dibaca terus dari GitHub Releases (1.0.1). *Belum: release v1.0.1 dan uji update dari 1.0.1 ke versi seterusnya*
+- [ ] ~~Hos `update.json` pada penxelstudio.com~~ Diganti: update dibaca terus dari GitHub Releases (1.0.1). *v1.0.1 di-release. Belum: uji update sebenar dari 1.0.1 ke versi seterusnya*
 - [x] Salinan zip sebagai GitHub Release (backup jika laman down): github.com/penxelstudio/jntweightshipping/releases/tag/v1.0.0
 - [x] Test aliran update: feed tempatan v1.0.1 → updater kesan versi baru + maklumat View details. *Muat turun dan pasang update belum diuji (perlu zip sebenar dihoskan)*
 - [x] Test install bersih dari zip release pada bench (38 integration test lulus) + uninstall bersih

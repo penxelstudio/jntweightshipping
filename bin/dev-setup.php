@@ -1,6 +1,6 @@
 <?php
 /**
- * Dev bench setup: four J&T zones, test products, kg weight unit.
+ * Dev bench setup: five J&T zones, test products, kg weight unit.
  *
  * Idempotent; safe to re-run. Never ships (see .distignore).
  *
@@ -105,7 +105,26 @@ $jnt_ws_klang_valley[] = array(
 	'type' => 'country',
 );
 
-$jnt_ws_zone( 'Klang Valley', $jnt_ws_klang_valley, 'jnt_2026_klang_valley', 0 );
+$jnt_ws_zone( 'Klang Valley', $jnt_ws_klang_valley, 'jnt_2025_10_klang_valley', 0 );
+$jnt_ws_zone(
+	'Langkawi & Pangkor',
+	array(
+		array(
+			'code' => '07000...07999',
+			'type' => 'postcode',
+		),
+		array(
+			'code' => '32300',
+			'type' => 'postcode',
+		),
+		array(
+			'code' => 'MY',
+			'type' => 'country',
+		),
+	),
+	'jnt_2025_10_remote',
+	1
+);
 $jnt_ws_zone(
 	'Sabah & Labuan',
 	array(
@@ -118,8 +137,8 @@ $jnt_ws_zone(
 			'type' => 'state',
 		),
 	),
-	'jnt_2026_sabah',
-	1
+	'jnt_2025_10_east_malaysia',
+	2
 );
 $jnt_ws_zone(
 	'Sarawak',
@@ -129,8 +148,8 @@ $jnt_ws_zone(
 			'type' => 'state',
 		),
 	),
-	'jnt_2026_sarawak',
-	2
+	'jnt_2025_10_east_malaysia',
+	3
 );
 $jnt_ws_zone(
 	'Malaysia',
@@ -140,8 +159,8 @@ $jnt_ws_zone(
 			'type' => 'country',
 		),
 	),
-	'jnt_2026_peninsular',
-	3
+	'jnt_2025_10_peninsular',
+	4
 );
 
 WC_Cache_Helper::get_transient_version( 'shipping', true );

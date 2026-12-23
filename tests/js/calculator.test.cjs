@@ -6,6 +6,7 @@ const test = require( 'node:test' );
 const assert = require( 'node:assert/strict' );
 const path = require( 'node:path' );
 const fixture = require( path.join( __dirname, '..', 'Fixtures', 'jnt-2026.json' ) );
+const priceList = require( path.join( __dirname, '..', 'Fixtures', 'jnt-2025-10.json' ) );
 const calc = require( path.join( __dirname, '..', '..', 'assets', 'js', 'calculator.js' ) );
 
 function table( zone ) {
@@ -35,6 +36,22 @@ for ( const zone of Object.keys( fixture.zones ) ) {
 		}
 	} );
 }
+
+priceList.columns.slice( 1 ).forEach( ( zone, col ) => {
+	test( `${ zone }: October 2025 price list`, () => {
+		const t = { rows: priceList.rows.map( ( row ) => ( { upto: calc.kgToGrams( String( row[ 0 ] ) ), price: row[ col + 1 ] } ) ), excess: null };
+		priceList.rows.forEach( ( row, i ) => {
+			const grams = calc.kgToGrams( String( row[ 0 ] ) );
+			const next = priceList.rows[ i + 1 ];
+			assert.equal( calc.quote( grams, t ).cost, calc.toCents( row[ col + 1 ] ), `${ grams }g` );
+			if ( next ) {
+				assert.equal( calc.quote( grams + 1, t ).cost, calc.toCents( next[ col + 1 ] ), `${ grams + 1 }g` );
+			} else {
+				assert.equal( calc.quote( grams + 1, t ), null );
+			}
+		} );
+	} );
+} );
 
 test( 'rounding modes match PHP', () => {
 	const base = { rows: [ { upto: 10000, price: '30' } ] };

@@ -2,9 +2,15 @@
 
 All notable changes to J&T Weight Shipping. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the project uses [Semantic Versioning](https://semver.org/).
 
-## [1.0.1] - 2026-12-13
+## [1.0.1] - 2026-12-23
+
+### Added
+- Preset for J&T's remote area rates (Langkawi and Pangkor).
 
 ### Changed
+- J&T presets now follow price list 251008 (from Selangor, including SST, effective 8 October 2025), with rows up to 30kg. Sabah and Sarawak share one East Malaysia preset.
+- Above 30kg, where the price list ends, the J&T presets add RM1.06 per kg (RM10.60 for Sabah, Sarawak and Labuan). This continues the list's last step and is an estimate, not a published J&T rate.
+- Saved rate tables are not changed. To use the new rates, load the preset again in each zone and save.
 - Updates now come from the plugin's GitHub Releases, the same place the penxelstudio.com download serves the zip from. Only the attached build zip is installed, never GitHub's source archive.
 - The `jnt_weight_shipping_update_url` filter now takes a GitHub repository URL instead of an `update.json` URL.
 

@@ -117,19 +117,22 @@ $jnt_ws_price = static function ( array $package ): array {
 WP_CLI::log( 'Method registration' );
 $jnt_ws_assert( ShippingMethod::class, WC()->shipping()->get_shipping_method_class_names()[ Plugin::METHOD_ID ] ?? null, 'method is registered with WooCommerce' );
 
-WP_CLI::log( 'Zone matching and pricing (J&T 2026 presets)' );
+WP_CLI::log( 'Zone matching and pricing (J&T October 2025 presets)' );
 $jnt_ws_cases = array(
 	// label => [ lines, state, postcode, zone, cost ].
-	'KL 50450, 0.3kg'             => array( array( 'JNT Test 0.3kg' => 1 ), 'KUL', '50450', 'Klang Valley', 8.0 ),
-	'Shah Alam 40000, 25kg'       => array( array( 'JNT Test 25kg' => 1 ), 'SGR', '40000', 'Klang Valley', 32.0 ),
-	'Putrajaya 62000, 9.9kg'      => array( array( 'JNT Test 9.9kg' => 1 ), 'PJY', '62000', 'Klang Valley', 17.0 ),
-	'Penang 10000, 1.2kg'         => array( array( 'JNT Test 1.2kg' => 1 ), 'PNG', '10000', 'Malaysia', 14.0 ),
-	'Johor 80000, 25kg'           => array( array( 'JNT Test 25kg' => 1 ), 'JHR', '80000', 'Malaysia', 60.0 ),
-	'Ipoh 30000, 4.8kg × 2'       => array( array( 'JNT Test 4.8kg' => 2 ), 'PRK', '30000', 'Malaysia', 30.0 ),
-	'Kota Kinabalu 88000, 4.8kg'  => array( array( 'JNT Test 4.8kg' => 1 ), 'SBH', '88000', 'Sabah & Labuan', 63.0 ),
-	'Kota Kinabalu 88000, 25kg'   => array( array( 'JNT Test 25kg' => 1 ), 'SBH', '88000', 'Sabah & Labuan', 303.0 ),
-	'Labuan 87000, 0.3kg'         => array( array( 'JNT Test 0.3kg' => 1 ), 'LBN', '87000', 'Sabah & Labuan', 15.0 ),
-	'Kuching 93000, 9.9kg'        => array( array( 'JNT Test 9.9kg' => 1 ), 'SWK', '93000', 'Sarawak', 121.0 ),
+	'KL 50450, 0.3kg'             => array( array( 'JNT Test 0.3kg' => 1 ), 'KUL', '50450', 'Klang Valley', 6.99 ),
+	'Shah Alam 40000, 25kg'       => array( array( 'JNT Test 25kg' => 1 ), 'SGR', '40000', 'Klang Valley', 33.92 ),
+	'Putrajaya 62000, 9.9kg'      => array( array( 'JNT Test 9.9kg' => 1 ), 'PJY', '62000', 'Klang Valley', 18.02 ),
+	'Penang 10000, 1.2kg'         => array( array( 'JNT Test 1.2kg' => 1 ), 'PNG', '10000', 'Malaysia', 6.99 ),
+	'Johor 80000, 25kg'           => array( array( 'JNT Test 25kg' => 1 ), 'JHR', '80000', 'Malaysia', 47.7 ),
+	'Ipoh 30000, 4.8kg × 2'       => array( array( 'JNT Test 4.8kg' => 2 ), 'PRK', '30000', 'Malaysia', 31.8 ),
+	'Kota Kinabalu 88000, 4.8kg'  => array( array( 'JNT Test 4.8kg' => 1 ), 'SBH', '88000', 'Sabah & Labuan', 57.24 ),
+	'Kota Kinabalu 88000, 25kg'   => array( array( 'JNT Test 25kg' => 1 ), 'SBH', '88000', 'Sabah & Labuan', 243.8 ),
+	'Labuan 87000, 0.3kg'         => array( array( 'JNT Test 0.3kg' => 1 ), 'LBN', '87000', 'Sabah & Labuan', 10.34 ),
+	'Kuching 93000, 9.9kg'        => array( array( 'JNT Test 9.9kg' => 1 ), 'SWK', '93000', 'Sarawak', 100.7 ),
+	'Langkawi 07000, 4.8kg'       => array( array( 'JNT Test 4.8kg' => 1 ), 'KDH', '07000', 'Langkawi & Pangkor', 23.32 ),
+	'Pangkor 32300, 25kg'         => array( array( 'JNT Test 25kg' => 1 ), 'PRK', '32300', 'Langkawi & Pangkor', 49.82 ),
+	'Penang 10000, 50kg (> 30kg)' => array( array( 'JNT Test 25kg' => 2 ), 'PNG', '10000', 'Malaysia', 74.2 ),
 	'Kuching 93000, 0.3 + 1.2kg'  => array(
 		array(
 			'JNT Test 0.3kg' => 1,
@@ -138,7 +141,7 @@ $jnt_ws_cases = array(
 		'SWK',
 		'93000',
 		'Sarawak',
-		19.0,
+		22.42,
 	),
 );
 foreach ( $jnt_ws_cases as $label => $case ) {
@@ -180,13 +183,13 @@ foreach ( wc_get_products( array( 'limit' => -1, 'type' => 'simple' ) ) as $cand
 }
 
 if ( $jnt_ws_unweighed ) {
-	$jnt_ws_assert( 12.0, $jnt_ws_with( array(), array( $jnt_ws_unweighed => 1 ) ), 'product without weight, no default → first row' );
-	$jnt_ws_assert( 16.0, $jnt_ws_with( array( 'default_item_weight' => '2.5' ), array( $jnt_ws_unweighed => 1 ) ), 'default weight 2.5kg → RM16' );
+	$jnt_ws_assert( 6.99, $jnt_ws_with( array(), array( $jnt_ws_unweighed => 1 ) ), 'product without weight, no default → first row' );
+	$jnt_ws_assert( 23.32, $jnt_ws_with( array( 'default_item_weight' => '5.5' ), array( $jnt_ws_unweighed => 1 ) ), 'default weight 5.5kg → RM23.32' );
 }
-$jnt_ws_assert( 14.0, $jnt_ws_with( array( 'packaging_weight' => '0.3' ), array( 'JNT Test 1.2kg' => 1 ) ), 'packaging 0.3kg: 1.2 + 0.3 = 1.5kg → RM14' );
-$jnt_ws_assert( 16.0, $jnt_ws_with( array( 'packaging_weight' => '0.81' ), array( 'JNT Test 1.2kg' => 1 ) ), 'packaging 0.81kg: 2.01kg → RM16' );
+$jnt_ws_assert( 6.99, $jnt_ws_with( array( 'packaging_weight' => '0.2' ), array( 'JNT Test 4.8kg' => 1 ) ), 'packaging 0.2kg: 4.8 + 0.2 = 5kg → RM6.99' );
+$jnt_ws_assert( 23.32, $jnt_ws_with( array( 'packaging_weight' => '0.21' ), array( 'JNT Test 4.8kg' => 1 ) ), 'packaging 0.21kg: 5.01kg → RM23.32' );
 $jnt_ws_assert( null, $jnt_ws_with( array( 'max_weight' => '20' ), array( 'JNT Test 25kg' => 1 ) ), 'max weight 20kg hides a 25kg package' );
-$jnt_ws_assert( 60.0, $jnt_ws_with( array( 'max_weight' => '30' ), array( 'JNT Test 25kg' => 1 ) ), 'max weight 30kg allows a 25kg package' );
+$jnt_ws_assert( 47.7, $jnt_ws_with( array( 'max_weight' => '30' ), array( 'JNT Test 25kg' => 1 ) ), 'max weight 30kg allows a 25kg package' );
 $jnt_ws_assert(
 	null,
 	$jnt_ws_with(
@@ -195,16 +198,24 @@ $jnt_ws_assert(
 	),
 	'no excess rule hides a package above the table'
 );
+$jnt_ws_assert(
+	60.0,
+	$jnt_ws_with(
+		array( 'rate_table' => '{"rows":[{"upto":10000,"price":"30.00"}],"excess":{"step":1000,"rate":"2.00","rounding":"ceil"}}' ),
+		array( 'JNT Test 25kg' => 1 )
+	),
+	'excess rule prices 25kg above a 10kg table → RM60'
+);
 $jnt_ws_assert( null, $jnt_ws_with( array( 'rate_table' => '' ), array( 'JNT Test 0.3kg' => 1 ) ), 'no rate table → method hidden' );
 
 WP_CLI::log( 'Filters' );
 $jnt_ws_cost_filter = static fn ( $cost ) => $cost + 1.5;
 add_filter( 'jnt_weight_shipping_cost', $jnt_ws_cost_filter );
-$jnt_ws_assert( 15.5, $jnt_ws_price( $jnt_ws_package( array( 'JNT Test 1.2kg' => 1 ), 'PNG', '10000' ) )['cost'], 'jnt_weight_shipping_cost adds RM1.50' );
+$jnt_ws_assert( 8.49, $jnt_ws_price( $jnt_ws_package( array( 'JNT Test 1.2kg' => 1 ), 'PNG', '10000' ) )['cost'], 'jnt_weight_shipping_cost adds RM1.50' );
 remove_filter( 'jnt_weight_shipping_cost', $jnt_ws_cost_filter );
 $jnt_ws_grams_filter = static fn ( $grams ) => $grams * 2;
 add_filter( 'jnt_weight_shipping_package_grams', $jnt_ws_grams_filter );
-$jnt_ws_assert( 30.0, $jnt_ws_price( $jnt_ws_package( array( 'JNT Test 4.8kg' => 1 ), 'PNG', '10000' ) )['cost'], 'jnt_weight_shipping_package_grams doubles 4.8kg → 9.6kg' );
+$jnt_ws_assert( 31.8, $jnt_ws_price( $jnt_ws_package( array( 'JNT Test 4.8kg' => 1 ), 'PNG', '10000' ) )['cost'], 'jnt_weight_shipping_package_grams doubles 4.8kg → 9.6kg' );
 remove_filter( 'jnt_weight_shipping_package_grams', $jnt_ws_grams_filter );
 
 WP_CLI::log( 'Saving settings' );

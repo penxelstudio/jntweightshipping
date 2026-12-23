@@ -11,7 +11,7 @@ Shipping method that prices by cart weight: a rate table ("up to X kg = RM Y") p
 - `src/Domain/*` and `src/Support/*` are pure PHP: no WordPress calls. All weights are **integer grams**, all money **integer cents**. Never compare floats.
 - Rows store only the upper bound (`upto`), so bands can't gap or overlap. The excess rule always starts at the last row.
 - No excess rule and weight above the table → `null` → method hidden (never RM0).
-- `assets/js/calculator.js` mirrors `RateCalculator` for the admin preview. Change both together; the fixture `tests/Fixtures/jnt-2026.json` feeds both PHP and JS tests.
+- `assets/js/calculator.js` mirrors `RateCalculator` for the admin preview. Change both together; the fixtures in `tests/Fixtures/` feed both PHP and JS tests: `jnt-2025-10.json` is the current J&T price list and must match `data/presets.php`; `jnt-2026.json` is an older sheet kept to test the excess rule.
 - Settings open on their own page (no `instance-settings-modal`); the editor writes one hidden JSON input that `validate_jnt_rate_table_field()` re-validates.
 - Runtime minimum PHP 8.1: no readonly classes, no 8.2+ syntax (PHPCompatibility checks this).
 

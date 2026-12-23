@@ -236,14 +236,18 @@ Berat disimpan dalam **gram**; UI paparkan dalam kg.
 
 ## 8. Konfigurasi Rujukan (J&T)
 
-| Zon WooCommerce | Kawasan | Harga @10kg | Excess |
-|---|---|---|---|
-| Klang Valley | Postcode KL, Selangor (Lembah Klang), Putrajaya | RM17 | RM1 / 1kg |
-| Sabah | State: Sabah (+ Labuan, perlu disahkan) | RM123 | RM6 / 0.5kg |
-| Sarawak | State: Sarawak | RM121 | RM6 / 0.5kg |
-| Semenanjung | Malaysia (fallback zone) | RM30 | RM2 / 1kg |
+Sumber: price list J&T 251008, dari Selangor, termasuk SST, berkuat kuasa 8 Oktober 2025. Contoh kiraan di 5.2 guna helaian kadar lama.
 
-Susunan zon: **Klang Valley → Sabah → Sarawak → Semenanjung**. Zon spesifik mesti di atas zon umum.
+| Zon WooCommerce | Kawasan | Harga ≤5kg | Harga @10kg | Harga @30kg |
+|---|---|---|---|---|
+| Klang Valley | Postcode KL, Selangor (Lembah Klang), Putrajaya | RM6.99 | RM18.02 | RM39.22 |
+| Langkawi & Pangkor | Postcode 07000–07999, 32300 | RM10.60–RM23.32 | RM33.92 | RM55.12 |
+| Malaysia Timur | State: Sabah, Sarawak, Labuan | RM10.34–RM57.24 | RM100.70 | RM296.80 |
+| Semenanjung | Malaysia (fallback zone) | RM6.99 | RM31.80 | RM53.00 |
+
+Tiada kadar rasmi melebihi 30kg. Preset sambung kenaikan row terakhir: RM1.06/kg, atau RM10.60/kg untuk Malaysia Timur (anggaran, perlu disahkan dengan J&T).
+
+Susunan zon: **Klang Valley → Langkawi & Pangkor → Malaysia Timur → Semenanjung**. Zon spesifik mesti di atas zon umum.
 
 ## 9. Strategi Testing
 
